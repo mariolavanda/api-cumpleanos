@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: 'Georgia', serif; background-color: #fdfaf6; color: #333; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { text-align: center; padding: 40px; background: #fff; border: 1px solid #dcdcdc; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-radius: 4px; }
+        input { padding: 10px; border: 1px solid #ccc; border-radius: 2px; width: 200px; }
+        button { padding: 10px 20px; background: #2c3e50; color: #fff; border: none; cursor: pointer; border-radius: 2px; transition: 0.3s; }
+        button:hover { background: #34495e; }
+        #resultado { margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🎂 ¿Quién cumple años hoy?</h2>
+        <input type="text" id="nombreInput" placeholder="Nombre">
+        <button onclick="saludar()">¡Felicitar!</button>
+        <p id="resultado"></p>
+    </div>
+    <!-- Script se mantiene igual -->
+    <script>
+        async function saludar() {
+            const nombre = document.getElementById('nombreInput').value;
+            const resElement = document.getElementById('resultado');
+            try {
+                const response = await fetch(`/cumpleaños/${nombre}`);
+                const data = await response.json();
+                resElement.style.color = response.ok ? "#27ae60" : "#c0392b";
+                resElement.innerText = response.ok ? data.mensaje : data.detail;
+            } catch (error) { resElement.innerText = "Error de conexión."; }
+        }
+    </script>
+</body>
+</html>
